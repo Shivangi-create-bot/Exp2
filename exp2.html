@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking Interface</title>
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.container{background:#fff;width:100%;max-width:420px;padding:20px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
+h1{text-align:center;margin-bottom:20px}
+.balance{font-size:28px;text-align:center;margin:20px 0;color:#2e7d32}
+.input-group{display:flex;gap:10px;margin-bottom:15px}
+input{flex:1;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+button{flex:1;padding:10px;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+.deposit{background:#4caf50;color:#fff}
+.withdraw{background:#f44336;color:#fff}
+@media(max-width:480px){
+.container{margin:10px}
+.input-group{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>My Bank</h1>
+<div class="balance" id="balance">₹0.00</div>
+<div class="input-group">
+<input type="number" id="amount" placeholder="Enter amount">
+</div>
+<div class="input-group">
+<button class="deposit" onclick="deposit()">Deposit</button>
+<button class="withdraw" onclick="withdraw()">Withdraw</button>
+</div>
+</div>
+<script>
+let balance=0
+const balanceEl=document.getElementById("balance")
+const amountEl=document.getElementById("amount")
+function updateBalance(){balanceEl.textContent="₹"+balance.toFixed(2)}
+function deposit(){
+const amt=parseFloat(amountEl.value)
+if(amt>0){balance+=amt;updateBalance();amountEl.value=""}
+}
+function withdraw(){
+const amt=parseFloat(amountEl.value)
+if(amt>0&&amt<=balance){balance-=amt;updateBalance();amountEl.value=""}
+}
+</script>
+</body>
+</html>
